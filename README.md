@@ -17,3 +17,4 @@ If you are developing a production application, we recommend using TypeScript wi
 # SGFE_TugasMinggu5
 # SGFE_TugasMinggu5
 # SGFE_TugasMinggu6
+# SGFE_TugasMinggu6
