@@ -1,21 +1,15 @@
 import React, { useMemo } from 'react';
-import '../assets/css/todolist.css';
+import '../../../assets/css/todolist.css';
 import {useState} from 'react';
-import Button from './Button';
-import Notitem from './atoms/NotItem';
-import Todoitem from './atoms/Todoitem';
+import Button from '../../../components/Button';
+import Notitem from '../../../components/atoms/NotItem';
+import Todoitem from '../../../components/atoms/Todoitem';
 
 
 const TodoList = ({inputRef}) => {
   const [isAcsending,setIsAcsending] = useState(true);
   const [todo, setTodo] = useState('');
-
-  const [list, setList] = useState([
-    {
-      id: 1,
-      deskripsi: 'Belajar ReactJs',
-    },
-  ]);
+  const [list, setList] = useState([]);
 
   const addTodoHandler = () => {
     const data = {
@@ -25,13 +19,17 @@ const TodoList = ({inputRef}) => {
 
     setList([...list,data])
 
+    localStorage.setItem('todos', JSON.stringify(list))
+
     setTodo('');
   };
 
   const deleteTodo = (id) => {
-    const filterTodo = list.filter((item) => item.id !== id)
+    const filterTodo = todos.filter((item) => item.id !== id)
 
     setList(filterTodo)
+
+    localStorage.setIteme('todos',JSON.stringify(filterTodo))
   }
 
   const sortedTodo = useMemo(()=>{

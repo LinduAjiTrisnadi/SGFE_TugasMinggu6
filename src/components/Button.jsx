@@ -7,7 +7,7 @@ export default function Button ({
     
     let className = "btn";
 
-    if(variant === "primary") className += " btn-primary";
+    if(variant === "primary") className += ' bg-blue-500 text-white';
     if(variant === "danger") className += " btn-error";
     if(variant === "secondary") className += " btn-secondary";
     if(variant === "warning") className += " btn-warning";
